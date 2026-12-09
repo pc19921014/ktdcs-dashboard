@@ -11,10 +11,32 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
-CHILLER_REF = Path(
-    r"C:\Users\peter\Downloads\Streamlit_demo-master (1)"
-    r"\Streamlit_demo-master\plot\input\chiller_target_cost.csv"
-)
+CHILLER_REF = ROOT / "data" / "chiller_target_cost.csv"
+FALLBACK_CHILLERS = [
+    "WCC-N-1-1",
+    "WCC-N-1-2",
+    "WCC-N-1-3",
+    "WCC-N-1-4",
+    "WCC-N-2-1",
+    "WCC-N-2-2",
+    "WCC-N-2-3",
+    "WCC-N-2-4",
+    "WCC-N-2-5",
+    "WCC-N-2-6",
+    "WCC-N-2-7",
+    "WCC-N-2-8",
+    "WCC-S-1-1",
+    "WCC-S-1-2",
+    "WCC-S-1-3",
+    "WCC-S-1-4",
+    "WCC-S-1-5",
+    "WCC-S-2-2",
+    "WCC-S-2-3",
+    "WCC-S-3-2",
+    "WCC-S-3-3",
+    "WCC-S-3-4",
+    "WCC-S-3-5",
+]
 
 PAGES = [
     ("peak", "P1 Peak Capacity"),
@@ -261,7 +283,7 @@ def load_chiller_ids() -> list[str]:
                 name = (row.get("machine") or "").strip()
                 if name:
                     ids.append(name)
-    return ids
+    return ids or list(FALLBACK_CHILLERS)
 
 
 def format_reading(metric: str, value: float | None) -> str:
